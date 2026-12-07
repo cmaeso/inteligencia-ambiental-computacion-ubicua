@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <!-- Símbolo de masa (GND) -->
+    <g id="gnd">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#222" stroke-width="2.5"/>
+      <line x1="-12" y1="12" x2="12" y2="12" stroke="#222" stroke-width="2.5"/>
+      <line x1="-8" y1="17" x2="8" y2="17" stroke="#222" stroke-width="2.5"/>
+      <line x1="-4" y1="22" x2="4" y2="22" stroke="#222" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="820" fill="#ffffff"/>
+
+  <!-- Título -->
+  <text x="600" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Esquema eléctrico · Rellenado automático de piscina (prototipo)</text>
+
+  <!-- Zonas -->
+  <rect x="15" y="100" width="735" height="610" rx="12" fill="#eaf3fb" stroke="#9cc3e4" stroke-width="1.5"/>
+  <text x="195" y="125" font-size="15" font-weight="bold" fill="#2a6496">LADO DE CONTROL (5 V / 3,3 V) · en la protoboard</text>
+  <rect x="760" y="100" width="425" height="610" rx="12" fill="#fdf0e4" stroke="#e8b98a" stroke-width="1.5"/>
+  <text x="775" y="125" font-size="15" font-weight="bold" fill="#a35a12">LADO DE POTENCIA (12 V)</text><text x="775" y="143" font-size="12" fill="#a35a12">fuera de la protoboard</text>
+
+  <!-- ===================== CABLES 12 V ===================== -->
+  <!-- DC 12V − : (90,150) → y60 → x1150 → y310 -->
+  <polyline points="90,150 90,60 1150,60 1150,450 1095,450" fill="none" stroke="#222" stroke-width="3"/>
+  <line x1="1150" y1="310" x2="1120" y2="310" stroke="#222" stroke-width="3"/>
+  <circle cx="1150" cy="310" r="5" fill="#222"/>
+  <text x="600" y="54" text-anchor="middle" font-size="13" fill="#222">−12 V (negativo de la batería)</text>
+
+  <!-- DC 12V + : (170,150) → y80 → x900 → y260 → COM -->
+  <polyline points="170,150 170,80 900,80 900,260 840,260" fill="none" stroke="#d62728" stroke-width="3"/>
+  <text x="560" y="96" text-anchor="middle" font-size="13" fill="#d62728">+12 V (positivo de la batería)</text>
+
+  <!-- NO → válvula A -->
+  <line x1="840" y1="310" x2="960" y2="310" stroke="#d62728" stroke-width="3"/>
+  <circle cx="930" cy="310" r="5" fill="#d62728"/>
+
+  <!-- Diodo en paralelo con la válvula -->
+  <polyline points="930,310 930,450 1005,450" fill="none" stroke="#d62728" stroke-width="2.5"/>
+  <!-- cuerpo diodo: barra (cátodo) a la izquierda, triángulo apuntando a la izquierda -->
+  <line x1="1010" y1="432" x2="1010" y2="468" stroke="#222" stroke-width="3"/>
+  <polygon points="1010,450 1055,430 1055,470" fill="#222"/>
+  <line x1="1055" y1="450" x2="1095" y2="450" stroke="#222" stroke-width="2.5"/>
+  <text x="1035" y="492" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">Diodo 1N4007</text>
+  <text x="1035" y="510" text-anchor="middle" font-size="12" fill="#555">raya (cátodo) hacia el +12 V</text>
+
+  <!-- ===================== BATERÍA ===================== -->
+  <rect x="40" y="150" width="190" height="110" rx="10" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="135" y="190" text-anchor="middle" font-size="15" font-weight="bold">Batería Talentcell</text>
+  <text x="135" y="210" text-anchor="middle" font-size="12" fill="#555">12 V DC + USB 5 V</text>
+  <text x="98" y="170" font-size="12" fill="#222">DC −</text>
+  <text x="178" y="170" font-size="12" fill="#d62728">DC +</text>
+  
+  <text x="222" y="232" text-anchor="end" font-size="11" fill="#555">USB 5V →</text>
+
+  <!-- USB 5V a la XIAO -->
+  <polyline points="230,225 265,225 265,270 300,270" fill="none" stroke="#7f4fc9" stroke-width="3"/>
+  <text x="248" y="290" text-anchor="middle" font-size="11" fill="#7f4fc9">cable USB-C</text>
+
+  <!-- ===================== XIAO ===================== -->
+  <rect x="300" y="225" width="170" height="295" rx="10" fill="#1f1f1f" stroke="#000" stroke-width="2"/>
+  <text x="385" y="370" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">XIAO</text>
+  <text x="385" y="390" text-anchor="middle" font-size="14" fill="#fff">ESP32C6</text>
+  <text x="310" y="275" font-size="11" fill="#ccc">USB</text>
+  <!-- pines -->
+  <g font-size="13" font-weight="bold" fill="#fff" text-anchor="end">
+    <text x="462" y="255">5V</text>
+    <text x="462" y="295">GND</text>
+    <text x="462" y="345">D0</text>
+    <text x="462" y="415">D1</text>
+    <text x="462" y="485">D2</text>
+  </g>
+
+  <!-- 5V: XIAO → relé DC+  (y=250) -->
+  <line x1="470" y1="250" x2="620" y2="250" stroke="#d62728" stroke-width="3"/>
+  <circle cx="520" cy="250" r="5" fill="#d62728"/>
+  <!-- 5V bajada al caudalímetro (rojo) -->
+  <polyline points="520,250 520,625 500,625" fill="none" stroke="#d62728" stroke-width="3"/>
+
+  <!-- GND: XIAO → relé DC−  (y=290) -->
+  <line x1="470" y1="290" x2="620" y2="290" stroke="#222" stroke-width="3"/>
+
+  <!-- D0 → IN -->
+  <line x1="470" y1="340" x2="620" y2="340" stroke="#1f77b4" stroke-width="3"/>
+
+  <!-- D1 → flotador -->
+  <line x1="470" y1="410" x2="560" y2="410" stroke="#2ca02c" stroke-width="3"/>
+
+  <!-- D2 → nodo divisor -->
+  <line x1="470" y1="480" x2="590" y2="480" stroke="#e6a100" stroke-width="3"/>
+  <circle cx="590" cy="480" r="5" fill="#e6a100"/>
+
+  <!-- ===================== RELÉ ===================== -->
+  <rect x="620" y="225" width="220" height="155" rx="10" fill="#c62828" stroke="#7a1010" stroke-width="2"/>
+  <text x="730" y="300" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">Módulo relé</text>
+  <text x="730" y="320" text-anchor="middle" font-size="12" fill="#ffe">SRD-05VDC</text>
+  <text x="730" y="338" text-anchor="middle" font-size="12" fill="#ffe">jumper en H</text>
+  <g font-size="12" font-weight="bold" fill="#fff">
+    <text x="628" y="255">DC+</text>
+    <text x="628" y="295">DC−</text>
+    <text x="628" y="345">IN</text>
+  </g>
+  <g font-size="12" font-weight="bold" fill="#fff" text-anchor="end">
+    <text x="832" y="265">COM</text>
+    <text x="832" y="315">NO</text>
+    <text x="832" y="365">NC</text>
+  </g>
+  <!-- NC sin conectar -->
+  <line x1="840" y1="360" x2="862" y2="360" stroke="#888" stroke-width="2"/>
+  <line x1="856" y1="352" x2="870" y2="368" stroke="#888" stroke-width="2.5"/>
+  <line x1="870" y1="352" x2="856" y2="368" stroke="#888" stroke-width="2.5"/>
+  <text x="878" y="365" font-size="12" fill="#777">sin conectar</text>
+
+  <!-- ===================== ELECTROVÁLVULA ===================== -->
+  <rect x="960" y="270" width="160" height="80" rx="10" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="1040" y="300" text-anchor="middle" font-size="15" font-weight="bold">Electroválvula</text>
+  <text x="1040" y="320" text-anchor="middle" font-size="12" fill="#555">12 V DC · normalmente</text>
+  <text x="1040" y="336" text-anchor="middle" font-size="12" fill="#555">cerrada (NC)</text>
+  <text x="966" y="304" font-size="10" fill="#555">A</text>
+  <text x="1112" y="304" font-size="10" fill="#555">B</text>
+
+  <!-- ===================== FLOTADOR ===================== -->
+  <rect x="560" y="385" width="130" height="50" rx="10" fill="#fff" stroke="#2ca02c" stroke-width="2"/>
+  <text x="625" y="415" text-anchor="middle" font-size="14" font-weight="bold">Flotador</text>
+  <line x1="625" y1="435" x2="625" y2="440" stroke="#222" stroke-width="3"/>
+  <use href="#gnd" x="625" y="440"/>
+
+  <!-- ===================== DIVISOR ===================== -->
+  <!-- R2: nodo → GND -->
+  <line x1="590" y1="480" x2="590" y2="505" stroke="#222" stroke-width="2.5"/>
+  <rect x="580" y="505" width="20" height="45" fill="#fff" stroke="#222" stroke-width="2.5"/>
+  <line x1="590" y1="550" x2="590" y2="570" stroke="#222" stroke-width="2.5"/>
+  <use href="#gnd" x="590" y="570"/>
+  <text x="572" y="532" text-anchor="end" font-size="13" font-weight="bold">R2</text>
+  <text x="572" y="548" text-anchor="end" font-size="12">20 kΩ</text>
+
+  <!-- R1: nodo → caudalímetro amarillo -->
+  <polyline points="590,480 670,480 670,535" fill="none" stroke="#e6a100" stroke-width="2.5"/>
+  <rect x="660" y="535" width="20" height="45" fill="#fff" stroke="#222" stroke-width="2.5"/>
+  <polyline points="670,580 670,675 500,675" fill="none" stroke="#e6a100" stroke-width="3"/>
+  <text x="690" y="562" font-size="13" font-weight="bold">R1</text>
+  <text x="690" y="578" font-size="12">10 kΩ</text>
+  <text x="690" y="525" font-size="11" fill="#8a6500">divisor</text><text x="690" y="539" font-size="11" fill="#8a6500">5 V → 3,3 V</text>
+
+  <!-- ===================== CAUDALÍMETRO ===================== -->
+  <rect x="300" y="600" width="200" height="95" rx="10" fill="#fff" stroke="#b8860b" stroke-width="2"/>
+  <text x="380" y="640" text-anchor="middle" font-size="15" font-weight="bold">Caudalímetro</text>
+  <text x="380" y="660" text-anchor="middle" font-size="12" fill="#555">3/4" · 1-30 L/min</text>
+  <g font-size="11" text-anchor="end">
+    <text x="494" y="629" fill="#d62728">rojo</text>
+    <text x="494" y="654" fill="#222">negro</text>
+    <text x="494" y="679" fill="#b8860b">amarillo</text>
+  </g>
+  <!-- negro → GND -->
+  <line x1="500" y1="650" x2="545" y2="650" stroke="#222" stroke-width="3"/>
+  <use href="#gnd" x="545" y="650"/>
+
+  <!-- ===================== LEYENDA ===================== -->
+  <rect x="15" y="722" width="1170" height="88" rx="10" fill="#f7f7f7" stroke="#ccc"/>
+  <g font-size="13" fill="#222">
+    <line x1="35" y1="745" x2="65" y2="745" stroke="#d62728" stroke-width="3"/><text x="72" y="750">+5 V / +12 V</text>
+    <line x1="35" y1="770" x2="65" y2="770" stroke="#222" stroke-width="3"/><text x="72" y="775">GND / −12 V</text>
+    <line x1="200" y1="745" x2="230" y2="745" stroke="#1f77b4" stroke-width="3"/><text x="237" y="750">D0 → relé (salida)</text>
+    <line x1="200" y1="770" x2="230" y2="770" stroke="#2ca02c" stroke-width="3"/><text x="237" y="775">D1 → flotador (INPUT_PULLUP)</text>
+    <line x1="460" y1="745" x2="490" y2="745" stroke="#e6a100" stroke-width="3"/><text x="497" y="750">D2 → caudalímetro (interrupción)</text>
+    <use href="#gnd" x="475" y="760"/><text x="497" y="777">Todas las masas (GND) unidas</text>
+    <circle cx="790" cy="745" r="5" fill="#222"/><text x="805" y="750">Punto = conexión · cruce sin punto = NO conectado</text>
+    <text x="785" y="777">Fontanería: grifo → electroválvula → caudalímetro → manguera</text>
+    <text x="35" y="800" fill="#555">Los 12 V nunca entran en la protoboard: el relé separa los dos lados.</text>
+  </g>
+</svg>

@@ -90,7 +90,7 @@ En **azul** el circuito del agua, en **amarillo** la electrónica. La lógica re
 
 ## Esquema eléctrico
 
-![w:860](imagenes/esquema-circuito.svg)
+![w:800](imagenes/esquema_piscina.svg)
 
 <!-- Lo importante es la línea de puntos: a la izquierda la señal, a 3,3 y 5 V, y a la derecha la potencia de la válvula. El relé está justo en medio y es lo que mantiene los dos lados separados. Por eso no se conecta la válvula directamente a la placa. -->
 
@@ -187,7 +187,7 @@ Barreras **independientes**: cada una actúa aunque fallen las demás.
 
 <!-- _paginate: false -->
 
-# El experimento
+# El prototipo
 
 ---
 
