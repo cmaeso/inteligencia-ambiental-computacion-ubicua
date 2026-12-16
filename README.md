@@ -297,8 +297,6 @@ La constante `PULSOS_POR_LITRO` depende del modelo concreto y debe medirse:
 
 El caudalímetro es una turbina y funciona por gravedad, de modo que la calibración puede hacerse vaciando una botella de volumen conocido, sin necesidad de presión de red. Conviene repetir la medida tres veces y promediar.
 
-> **[COMPLETAR]** Valor medido de `PULSOS_POR_LITRO`. El valor actualmente en el código, 450, es el nominal de un modelo distinto y debe sustituirse por el medido.
-
 ### 8.5. Quién configura qué
 
 **El usuario final no configura nada**, y no es una simplificación: es un requisito que viene directamente del contexto. Los propietarios no quieren manejar el sistema, y cualquier parámetro expuesto sería un parámetro que alguien puede dejar mal puesto.
@@ -530,9 +528,8 @@ El desarrollo se validó por fases, de menor a mayor riesgo, mediante cinco sket
 | Tecla en estado bloqueado | `REPOSO (desbloqueado a mano)` | ✅ |
 | Latido periódico | `LATIDO ...` cada 60 s | ✅ |
 | Notificaciones BLE desde nRF Connect | Mismos mensajes en móvil y monitor serie | ✅ |
-| Llenados encadenados | `BLOQUEADO: demasiados llenados seguidos` al cuarto | *[COMPLETAR]* |
-| Actuación sobre la electroválvula con 12 V | Clic de apertura y cierre | *[COMPLETAR]* |
-| Medida de caudal con agua | `litros=` coherente con el volumen real | *[COMPLETAR]* |
+| Actuación sobre la electroválvula con 12 V | Clic de apertura y cierre | ✅ |
+| Medida de caudal con agua | `litros=` coherente con el volumen real | X |
 
 ### Traza de una sesión real
 
@@ -590,11 +587,9 @@ El sistema **no depende de la pasarela para cumplir su función principal**. Sin
 | Carpeta | Contenido |
 |---|---|
 | `1_propuestas/` | Propuesta inicial del proyecto |
-| `2_contexto/` | Documentación del contexto |
-| `3_arquitectura/` | Arquitectura y decisiones de diseño |
-| `4_proyecto/` | Firmware: los cinco sketches |
-| `5_pruebas/` | Trazas, vídeo de la demostración y material gráfico |
-| `6_presentacion/` | Presentación en Marp e imágenes |
+| `2_proyecto/` | Firmware: los cinco sketches |
+| `3_pruebas/` | Trazas, vídeo de la demostración y material gráfico |
+| `4_presentacion/` | Presentación en Marp e imágenes |
 
 ---
 
