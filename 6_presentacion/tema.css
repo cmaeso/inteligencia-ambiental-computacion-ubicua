@@ -1,0 +1,174 @@
+/* @theme piscina */
+
+@import 'default';
+
+:root {
+  --tinta:   #16293d;
+  --suave:   #5b7083;
+  --agua:    #2b7cc4;
+  --hondo:   #123a5c;
+  --ambar:   #d98324;
+  --papel:   #fbfcfd;
+  --linea:   #dde6ed;
+}
+
+section {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1.5;
+  padding: 58px 64px 52px;
+  letter-spacing: 0.1px;
+}
+
+/* ---------- Títulos ---------- */
+
+section h2 {
+  font-size: 40px;
+  font-weight: 650;
+  color: var(--hondo);
+  letter-spacing: -0.6px;
+  margin: 0 0 30px;
+  padding-bottom: 14px;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 68px; height: 4px;
+  background: var(--agua);
+  border-radius: 2px;
+}
+
+/* ---------- Texto ---------- */
+
+section p { margin: 0 0 18px; }
+
+section strong { color: var(--hondo); font-weight: 650; }
+
+section ul { margin: 0 0 20px; padding-left: 0; list-style: none; }
+
+section li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 11px;
+}
+
+section li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 0.62em;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--agua);
+}
+
+/* ---------- Tablas ---------- */
+
+section table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 22px;
+  margin: 4px 0 18px;
+}
+
+section th {
+  background: transparent;
+  color: var(--suave);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0 14px 9px;
+  border: none;
+  border-bottom: 2px solid var(--agua);
+}
+
+section td {
+  padding: 11px 14px;
+  border: none;
+  border-bottom: 1px solid var(--linea);
+  vertical-align: top;
+}
+
+section tr:last-child td { border-bottom: none; }
+
+/* ---------- Código ---------- */
+
+section pre {
+  background: #0f2436;
+  border-radius: 10px;
+  padding: 20px 24px;
+  font-size: 21px;
+  line-height: 1.55;
+  margin: 4px 0 18px;
+  box-shadow: none;
+}
+
+section pre code { color: #d7e3ec; }
+
+section code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+section p > code, section li > code, section td > code {
+  background: #e8eff5;
+  color: var(--hondo);
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-size: 0.88em;
+}
+
+/* ---------- Portada y divisores ---------- */
+
+section.lead,
+section:has(> h1) {
+  background: var(--hondo);
+  color: #eef4f9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 88px;
+}
+
+section:has(> h1) h1 {
+  font-size: 54px;
+  font-weight: 650;
+  color: #ffffff;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin: 0 0 22px;
+  max-width: 17em;
+}
+
+section:has(> h1) h1::after {
+  content: "";
+  display: block;
+  width: 86px; height: 5px;
+  background: var(--ambar);
+  border-radius: 3px;
+  margin-top: 26px;
+}
+
+section:has(> h1) p {
+  color: #9fc0d8;
+  font-size: 25px;
+  margin: 0 0 6px;
+}
+
+section:has(> h1) strong { color: #ffffff; }
+
+/* ---------- Pie ---------- */
+
+section::after {
+  color: var(--suave);
+  font-size: 17px;
+  right: 40px;
+  bottom: 28px;
+}
+
+section:has(> h1)::after { color: #58819f; }

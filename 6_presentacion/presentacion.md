@@ -1,6 +1,7 @@
 ---
 marp: true
 paginate: true
+theme: piscina
 ---
 
 <!-- _paginate: false -->
@@ -12,129 +13,65 @@ Control de nivel y registro de consumo
 Carmen Maeso Soler · Miriam Kilani Kasbashi
 Inteligencia Ambiental y Computación Ubicua
 
-<!-- Presentación de 5 a 10 minutos. Cada diapositiva lleva debajo lo que puedes decir mientras está proyectada. -->
+---
+
+![bg right:36%](imagenes/piscina-llenado.png)
+
+## Nuestro problema
+
+El llenado se hace **a mano**: se abre el grifo, se calcula a ojo y hay que volver a cerrar.
+
+- Se olvida y **la piscina se desborda**
+- El resto del tiempo el nivel está **por debajo**, y la bomba **aspira aire**
+- Y **nadie sabe cuánta agua se ha ido**
+
+Son **dos piscinas distintas**, en Almería y en Madrid, y sus dueños **no quieren manejar nada**.
+
+<!-- El problema es doble: se desperdicia agua y, aun así, la piscina casi nunca está en su nivel. Y el nivel no es estético: el skimmer es la boca por la que la depuradora aspira; si el agua baja de ahí, la bomba traga aire. Lo tercero es lo que menos se ve y más nos importa: como nadie mide nada, no se puede saber cuánto se pierde. Y las dos condiciones del final lo cambian todo: dos piscinas distintas, y unos usuarios que no quieren configurar ni vigilar nada. -->
 
 ---
 
-![bg right:40%](imagenes/piscina-llenado.png)
+## Lo que ya existe
 
-## El problema
+| Solución | Precio | Mide | Avisa |
+|---|---|---|---|
+| Mecánico de skimmer | 21 – 82 € | No | No |
+| Electrónico (CCEI, ACIS) | 380 – 745 € | No | No |
+| Conectado (e.Dro) | — | **Estima** | Sí |
 
-El llenado se hace **a mano**: se abre una manguera y hay que acordarse de cerrarla.
+El mecánico **deja el grifo siempre abierto**. El electrónico cierra, pero **cuesta como la piscina**. Y el conectado **estima por tiempo, no mide**.
 
-- Se olvida con frecuencia y **la piscina se desborda**
-- El resto del tiempo el nivel está **por debajo del correcto**
-- **No hay ningún registro** del agua consumida
+> Ninguno sirve para lo que queremos: **saber cuánta agua entra de verdad**.
 
-El agua se factura **por bloques**: el m³ que se desborda no cuesta el precio medio, cuesta el del **tramo más caro**.
-
-<!-- El problema es doble: se desperdicia agua y, aun así, la piscina casi nunca está en su nivel. Y como nadie mide nada, no se puede saber cuánto se pierde ni si algo mejora. Lo de los bloques es importante: en Vera el primer tramo está a 0,99 € el metro cúbico y el tercero a 3,74; en Madrid el tramo alto sube otro 50 % en verano, que es justo cuando se llena la piscina. -->
-
----
-
-![bg right:40%](imagenes/nivel-agua.png)
-
-## Por qué importa el nivel
-
-El agua debe mantenerse dentro de un margen estrecho:
-
-- **Si baja** de la boca del skimmer, la bomba aspira aire y puede dañarse
-- **Si sube** por encima, deja de recoger la suciedad de la superficie
-
-<!-- No es una cuestión estética. El skimmer recoge la suciedad flotante y alimenta a la bomba. Fuera de rango, o no limpia o se estropea. -->
+<!-- Queremos ser precisas en qué nos diferenciamos, porque esto está resuelto comercialmente. El mecánico mantiene el nivel perfectamente por veintiún euros, pero para funcionar exige dejar la toma de agua abierta de forma permanente: no elimina el riesgo, lo traslada al flotador. El electrónico ya cierra el paso, pero se va a cientos de euros. Y el conectado avisa y calcula el gasto, pero lo calcula multiplicando el tiempo que la válvula ha estado abierta: eso es una estimación. Y para lo que queremos hacer después, detectar fugas, una estimación no vale, porque una fuga se detecta comparando el consumo real con el esperado. -->
 
 ---
 
-## Contexto
+## Por eso esta estructura
 
-Trabajamos sobre **dos piscinas distintas**: una en **Almería** y otra en **Madrid**.
+![w:1020](imagenes/arquitectura.svg)
 
-- Distinto tamaño, distinto entorno y distintos propietarios
-- Una se llena **con manguera**; la otra, desde una **toma fija con tubería**
-- En las dos el llenado es **manual** y nadie quiere manejar nada
+El flotador **dispara**, el caudalímetro **mide**, el microcontrolador **decide**. La válvula es **normalmente cerrada**: sin corriente, no pasa agua.
 
-La electroválvula se puede instalar en los dos casos. El sistema debe ser **simple y desatendido**, y servir para cualquiera de las dos.
-
-<!-- Trabajar sobre dos instalaciones distintas nos obliga a no ajustar el sistema a una piscina concreta. La toma de Madrid es más compleja de intervenir, pero el punto de corte es el mismo: una electroválvula antes de la entrada de agua. -->
+<!-- De los problemas de la diapositiva anterior salen directamente nuestras tres decisiones. Primero: separar disparar de medir. El flotador solo dice si se ha cruzado un umbral, y quien cuenta los litros es el caudalímetro. Segundo: la válvula es normalmente cerrada, justo lo contrario del regulador mecánico; aquí el estado por defecto es cerrado. Y tercero: toda la lógica vive en el microcontrolador, no en la nube; si se cae la red, el sistema pierde el registro pero sigue manteniendo el nivel. El relé, por cierto, no es el actuador: es la interfaz de potencia que aísla el control, a tres voltios, de la válvula, a doce. -->
 
 ---
 
-## Qué existe ya
+![bg right:40% fit](imagenes/skimmer-esquema.svg)
 
-| | Regulador comercial | Propuesta |
-|---|---|---|
-| Mantiene el nivel | Sí | Sí |
-| Registra el consumo | No | **Sí** |
-| Avisa de anomalías | No | **Sí** |
-| Coste | 222,16 € | **~45 €** |
+## Objetivo: que valga para cualquier piscina
 
-<!-- Los reguladores de nivel existen y funcionan, eso hay que reconocerlo. Pero son mecánicos: mantienen el nivel y nada más. No puedes saber cuánta agua gastas ni enterarte de que algo va mal. -->
+No diseñamos **una instalación**: diseñamos un **prototipo adaptable**.
 
----
+- **Va en el skimmer** — toda piscina tiene uno, marca el mismo nivel y se abre a mano: **sin obra**
+- **La configuración vive fuera del código** — tiempos, umbrales y litros en un **archivo editable**
+- Lo validamos en **banco de pruebas**, porque las particularidades de cada piscina son **parámetros, no código**
 
-<!-- _paginate: false -->
-
-# Arquitectura
+<!-- Aquí está el objetivo real del proyecto. Teníamos dos piscinas distintas, y eso en vez de ser un problema se convirtió en el requisito: lo que entregamos no es una instalación concreta, es algo que se adapta. Y se adapta por tres vías. El skimmer: es una cámara comunicada, así que marca el mismo nivel que la piscina pero con el agua en reposo, lo tiene cualquier piscina y la tapa se levanta a mano. La configuración: ningún usuario debería tocar código, así que los tiempos y los umbrales están en un archivo de texto que se edita aparte. Y por eso el banco de pruebas es suficiente: lo que cambia de una piscina a otra son los valores de ese archivo, no el programa. -->
 
 ---
 
-## El sistema
-
-![w:1000](imagenes/arquitectura.svg)
-
-En **azul** el circuito del agua, en **amarillo** la electrónica. La lógica reside en el microcontrolador: si se cae la red, **el llenado sigue funcionando**.
-
-<!-- Seguir el recorrido del agua de izquierda a derecha: grifo, electroválvula, caudalímetro, manguera y piscina. Las líneas de puntos son señales, no agua. El flotador avisa de que falta agua, el microcontrolador decide y acciona el relé, y el caudalímetro cuenta los litros. La pasarela solo sirve para avisar y guardar el histórico: no interviene en la decisión de abrir. -->
-
----
-
-## Esquema eléctrico
-
-![w:800](imagenes/esquema_piscina.svg)
-
-<!-- Lo importante es la línea de puntos: a la izquierda la señal, a 3,3 y 5 V, y a la derecha la potencia de la válvula. El relé está justo en medio y es lo que mantiene los dos lados separados. Por eso no se conecta la válvula directamente a la placa. -->
-
----
-
-## Decisión: qué sensor de nivel
-
-| Opción | Problema |
-|---|---|
-| Ultrasonidos | Soporte sobre el agua, cono de 75°, frágil en uso |
-| Sonda de presión | 20–40 € y salida 4–20 mA |
-| **Flotador en el skimmer** | **Ninguno relevante** |
-
-El nivel solo **dispara** el llenado. Quien **mide** es el caudalímetro.
-
-<!-- Partimos del ultrasonidos, pero el montaje es frágil en una piscina donde se baña gente. Como no hace falta precisión en el nivel, elegimos lo más robusto. -->
-
----
-
-## Dónde va el flotador
-
-![w:860](imagenes/skimmer-esquema.svg)
-
-Tapa registrable: **sin obra** y sin nada dentro del vaso. Es el primer filtro del sistema y no cuesta nada: es sólo dónde se coloca.
-
-<!-- Esto es un filtro físico y gratis. El skimmer es una cámara comunicada con la piscina, así que marca el mismo nivel, pero el agua de dentro apenas se mueve cuando alguien se baña. Además la tapa se levanta a mano, así que no hace falta obra y el flotador no queda a la vista ni estorba. Y es la misma pieza en las dos piscinas, así que la instalación es idéntica en ambas. -->
-
----
-
-## No nos creemos la primera lectura
-
-Un bañista hace oscilar el nivel sin que el agua haya bajado.
-
-| Filtro | Escala | Qué descarta |
-|---|---|---|
-| Ubicación en el skimmer | — | El oleaje general |
-| Antirrebote | milisegundos | La vibración del contacto |
-| Ventana de confirmación | minutos | Bañistas y viento |
-
-<!-- Esto salió de mirar el registro del sensor en las primeras pruebas: la señal fluctuaba mucho, y ninguna fluctuación llegó a abrir la válvula. El filtro ya hacía su trabajo. -->
-
----
-
-## Cómo se comporta
+## Lo difícil no es abrir el agua
 
 ```
 REPOSO ──► CONFIRMANDO ──► LLENANDO ──► REPOSO
@@ -143,31 +80,29 @@ REPOSO ──► CONFIRMANDO ──► LLENANDO ──► REPOSO
       REPOSO (descartado)  BLOQUEADO
 ```
 
-- Se abre **una sola vez** y se cierra al alcanzar el nivel
-- Si el nivel no sube, el **tiempo máximo** bloquea el sistema
-- Bloqueado no reintenta solo: **avisa y espera**
+Un bañista mueve el agua **sin que el nivel haya bajado**. Filtramos a **tres escalas**: el skimmer quita el oleaje, el antirrebote la vibración del contacto, y la ventana de confirmación los falsos avisos.
 
-<!-- El llenado termina por nivel, no por tiempo. Y si varios llenados seguidos no resuelven nada, algo está averiado: insistir solo gastaría agua. -->
+**Cierra por nivel, no por tiempo.**
+
+<!-- Abrir una válvula es trivial. Lo difícil es saber cuándo, porque un flotador no distingue entre que falte agua y que el agua se mueva. Por eso filtramos a tres escalas, encadenadas: la ventana de confirmación nunca llega a ver la señal sucia porque el antirrebote ya la ha limpiado. Si la señal no se mantiene durante toda la ventana, se descarta el intento entero. Y fijaos en lo último: el llenado termina cuando el sensor dice que el nivel está bien, no cuando se acaba un temporizador. El tiempo solo sirve para detectar que algo va mal. -->
 
 ---
 
-## El filtrado, en el código
+## La demostración
 
-```cpp
-case CONFIRMANDO:
-  abrirValvula(false);
-  if (!faltaAgua()) {
-    // La señal no se ha mantenido: era oleaje, no falta de agua
-    cambiarEstado(REPOSO, "REPOSO (descartado)");
-  } else if (ahora - tEstado >= T_CONFIRMACION) {
-    cambiarEstado(LLENANDO, "LLENANDO");
-  }
-  break;
+```
+LLENANDO                      CONFIRMANDO
+   sensor: nivel correcto        sensor: nivel correcto
+LLENADO seg=8                 REPOSO (descartado)
+REPOSO (nivel alcanzado)
 ```
 
-La válvula sigue cerrada mientras se confirma. Sin `delay()`: los tiempos se miden con `millis()` y el nodo sigue atendiendo todo.
+A la izquierda, un llenado que **cierra por nivel**.
+A la derecha, una señal que no se mantiene: **el sistema no abre**.
 
-<!-- Es el estado que implementa la decisión de la diapositiva anterior. Si la señal se cae antes de que pase la ventana, se descarta y no se abre nada. -->
+**[ VÍDEO DE LA DEMOSTRACIÓN ]**
+
+<!-- Esta traza es de una sesión real. A la izquierda, fijaos en el orden: el sensor dice nivel correcto e inmediatamente después sale el llenado terminado. A la derecha está lo que más nos interesa, porque es el caso que ningún regulador comercial distingue: entra en confirmando, la señal se interrumpe y vuelve a reposo descartado, sin haber tocado el relé. Y aquí se lanza el vídeo. -->
 
 ---
 
@@ -179,56 +114,26 @@ La válvula sigue cerrada mientras se confirma. Sin `delay()`: los tiempos se mi
 | Arranque del equipo | El pin arranca en bajo, el relé en reposo |
 | Señal breve del flotador | Se descarta sin abrir |
 | El nivel no sube al llenar | Corte por tiempo y bloqueo con aviso |
-| Pérdida de conectividad | El llenado sigue: la lógica es local |
+| Grifo cerrado o válvula atascada | Bloqueo por **falta de caudal** |
+| Llenados repetidos sin efecto | Bloqueo por **llenados encadenados** |
 
-Barreras **independientes**: cada una actúa aunque fallen las demás.
+Barreras **independientes**, y **bloqueado no reintenta solo**: avisa y espera.
 
----
-
-<!-- _paginate: false -->
-
-# El prototipo
+<!-- Esta es, para nosotras, la diapositiva más importante, porque un sistema que mete agua sin vigilancia tiene que fallar hacia el lado seguro. Son barreras independientes: cada una actúa aunque fallen las demás, y la primera, la válvula cerrada, ni siquiera depende de que el software funcione. Y lo de abajo es una decisión deliberada: ante una avería, insistir solo gastaría más agua, así que el sistema se bloquea y avisa. Ningún regulador comercial de los que miramos sabe que está fallando. -->
 
 ---
 
-![bg right:45%](imagenes/banco-pruebas.jpg)
+## Comunicaciones
 
-## Banco de pruebas
+**Bluetooth**, servicio **UART de Nordic**. El nodo se anuncia como `Piscina` y publica **líneas de texto**:
 
-Recipiente con el flotador montado en la tapa.
+```
+LLENADO seg=8 litros=2.41 total=137.6
+BLOQUEADO: sin caudal
+```
 
-- Por el **agujero** entra el agua de llenado
-- Por la **pajita** se extrae agua: simula la evaporación
+Un cliente **Web Bluetooth** propio las lee y las presenta, **sin tocar el firmware**. Se puede consultar y desbloquear, pero **ningún comando abre la válvula**.
 
-Permite repetir el ensayo en las mismas condiciones.
+> **Siguiente paso:** una pasarela que guarde el histórico y avise de anomalías — la base del **detector de fugas** de la práctica 2.
 
-<!-- Es un banco de pruebas, no un apaño: se puede sacar siempre la misma cantidad de agua y repetir la medida. -->
-
----
-
-![bg right:45%](imagenes/monitor-serie.png)
-
-## Qué se observa
-
-1. El flotador baja: **falta agua**
-2. El sistema **confirma** durante unos segundos
-3. Se abre el relé: **llenando**
-4. Sube el nivel y **cierra**
-
-Si la señal se interrumpe durante la confirmación, **el llenado se descarta**.
-
-<!-- Enseñar sobre todo el descarte: interrumpir a propósito durante la confirmación y ver que no llega a abrir. Son los valores de demostración; en explotación la confirmación sería de minutos. -->
-
----
-
-## Estado y siguientes pasos
-
-**Funcionando** — detección de nivel, lógica de control, actuación sobre el relé, filtrado y bloqueo por avería
-
-**Pendiente, hidráulica** — electroválvula y caudalímetro
-
-**Pendiente, comunicaciones** — avisos e histórico, sobre una **Raspberry Pi** que hará de pasarela Bluetooth y de servidor local
-
-**Línea futura** — detección de pérdidas a partir del consumo registrado
-
-<!-- El microcontrolador lleva Bluetooth pero no WiFi, y de ahí la pasarela: traduce de Bluetooth a red y, como está siempre encendida, guarda además el histórico. Hoy esos eventos salen por el puerto serie, que es justo lo que se habéis visto en la demostración: la pasarela sólo cambia por dónde viajan. Cerrar aquí. -->
+<!-- Que los mensajes sean texto plano sobre un servicio estándar es lo que permite que cualquier cliente los entienda. Lo validamos primero con nRF Connect, una aplicación genérica, y después escribimos el nuestro sin cambiar una línea del nodo. Y lo de la válvula es seguridad: desde fuera se consulta y se desbloquea, pero la única forma de que entre agua es que el nodo lo decida con su propio sensor. Y con eso cerramos el círculo: medimos el caudal real para poder compararlo con el esperado, y ahí es donde aparecen las fugas. Eso es la práctica dos. Muchas gracias. -->

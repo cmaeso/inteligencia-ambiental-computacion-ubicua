@@ -1,0 +1,11 @@
+# Configuracion del nodo de llenado
+# Tiempos en milisegundos. Una linea por parametro.
+T_ANTIRREBOTE = 200
+T_CONFIRMACION = 12000
+T_MAX_LLENADO = 60000
+T_REPOSO_SANO = 30000
+T_SIN_CAUDAL = 15000
+PULSOS_MIN_CAUDAL = 20
+T_LATIDO = 60000
+PULSOS_POR_LITRO = 450.0
+MAX_LLENADOS_SEGUIDOS = 3
