@@ -529,7 +529,7 @@ El desarrollo se validó por fases, de menor a mayor riesgo, mediante cinco sket
 | Latido periódico | `LATIDO ...` cada 60 s | ✅ |
 | Notificaciones BLE desde nRF Connect | Mismos mensajes en móvil y monitor serie | ✅ |
 | Actuación sobre la electroválvula con 12 V | Clic de apertura y cierre | ✅ |
-| Medida de caudal con agua | `litros=` coherente con el volumen real | X |
+| Medida de caudal con agua | `litros=` coherente con el volumen real | ✅|
 
 ### Traza de una sesión real
 
@@ -589,8 +589,8 @@ El sistema **no depende de la pasarela para cumplir su función principal**. Sin
 | `1_propuestas/` | Propuesta inicial del proyecto |
 | `2_proyecto/` | Firmware: los cinco sketches |
 | `3_pruebas/` | Trazas, vídeo de la demostración y material gráfico |
-| `4_presentacion/` | Presentación en Marp e imágenes |
-
+| `4_presentacion/` | Presentación en Marp, imágenes y vídeo presentación |
+| `5_demo/` | Vídeo demp |
 ---
 
 ## 16. Referencias

@@ -25,25 +25,46 @@ El llenado se hace **a mano**: se abre el grifo, se calcula a ojo y hay que volv
 - El resto del tiempo el nivel está **por debajo**, y la bomba **aspira aire**
 - Y **nadie sabe cuánta agua se ha ido**
 
-Son **dos piscinas distintas**, en Almería y en Madrid, y sus dueños **no quieren manejar nada**.
-
-<!-- El problema es doble: se desperdicia agua y, aun así, la piscina casi nunca está en su nivel. Y el nivel no es estético: el skimmer es la boca por la que la depuradora aspira; si el agua baja de ahí, la bomba traga aire. Lo tercero es lo que menos se ve y más nos importa: como nadie mide nada, no se puede saber cuánto se pierde. Y las dos condiciones del final lo cambian todo: dos piscinas distintas, y unos usuarios que no quieren configurar ni vigilar nada. -->
+<!-- El problema es doble: se desperdicia agua y, aun así, la piscina casi nunca está en su nivel. Y el nivel no es estético: el skimmer es la boca por la que la depuradora aspira; si el agua baja de ahí, la bomba traga aire. Y lo tercero es lo que menos se ve y más nos importa: como nadie mide nada, no se puede saber cuánto se pierde, ni si hay una fuga, ni si algo mejora. -->
 
 ---
 
-## Lo que ya existe
+## Contexto: cuánto cuesta ese olvido
+
+El agua se factura **por tramos crecientes**. Una vivienda con piscina ya está en el tramo alto, así que **lo que se tira es lo más caro del recibo**: hasta **5,80 €/m³**.
+
+| Un olvido de una noche | |
+|---|---|
+| 8 h con la toma abierta a 12 l/min | **5,8 m³** |
+| A precio de tramo alto | **≈ 34 €** |
+| Coste del sistema completo | **≈ 45 €** |
+
+Y el consumo propio del sistema es **despreciable**: menos de 1 W en reposo.
+
+> Evitando **dos olvidos**, el sistema **se paga en su primer verano**.
+
+<p class="fuente">Tarifas: GALASA, Resolución de 19 de julio de 2024 (<em>BOJA</em> n.º 149) · Canal de Isabel II, Tarifas 2026 · Coste unitario medio: INE, 2026</p>
+
+<!-- Aquí es donde el problema se convierte en números, y todos están citados en la memoria. Lo importante es el sistema de tramos: el agua no tiene un precio único, sube por escalones, y una vivienda con piscina ya consume en la parte alta. Eso significa que el agua desperdiciada no se paga al precio medio, sino al más caro: hasta cinco euros con ochenta el metro cúbico. Olvidar la toma abierta una noche son casi seis metros cúbicos, unos treinta y cuatro euros de una sentada. Y además empuja el resto del mes a tramos superiores, así que encarece también el agua que sí se ha usado. En Madrid es peor, porque el Canal de Isabel II aplica un recargo del cincuenta por ciento en verano, justo cuando hay que llenar. Frente a eso, el sistema cuesta cuarenta y cinco euros y gasta menos de un vatio. Con evitar dos olvidos ya está amortizado. -->
+
+---
+
+## Y lo que ya existe
 
 | Solución | Precio | Mide | Avisa |
 |---|---|---|---|
 | Mecánico de skimmer | 21 – 82 € | No | No |
-| Electrónico (CCEI, ACIS) | 380 – 745 € | No | No |
-| Conectado (e.Dro) | — | **Estima** | Sí |
+| Electrónico (CCEI, Modul'Eau) | 350 – 745 € | No | No |
+| Conectado (Constance) | 454 – 769 € | **Estima** | Sí |
+| **Este proyecto** | **≈ 45 €** | **Mide** | **Sí** |
 
-El mecánico **deja el grifo siempre abierto**. El electrónico cierra, pero **cuesta como la piscina**. Y el conectado **estima por tiempo, no mide**.
+El mecánico **deja el grifo siempre abierto**. El electrónico cierra, pero **cuesta como la piscina**. Y el conectado, el más caro de todos, **estima por tiempo en vez de medir**.
 
 > Ninguno sirve para lo que queremos: **saber cuánta agua entra de verdad**.
 
-<!-- Queremos ser precisas en qué nos diferenciamos, porque esto está resuelto comercialmente. El mecánico mantiene el nivel perfectamente por veintiún euros, pero para funcionar exige dejar la toma de agua abierta de forma permanente: no elimina el riesgo, lo traslada al flotador. El electrónico ya cierra el paso, pero se va a cientos de euros. Y el conectado avisa y calcula el gasto, pero lo calcula multiplicando el tiempo que la válvula ha estado abierta: eso es una estimación. Y para lo que queremos hacer después, detectar fugas, una estimación no vale, porque una fuga se detecta comparando el consumo real con el esperado. -->
+<p class="fuente">Precios de catálogo consultados en diciembre de 2026 (ACIS / e.Dro, poolcomet, piscine-center). La ficha oficial de Constance indica «estimación del consumo de agua».</p>
+
+<!-- Queremos ser precisas en qué nos diferenciamos, porque esto está resuelto comercialmente. El mecánico mantiene el nivel perfectamente por veintiún euros, pero para funcionar exige dejar la toma de agua abierta de forma permanente: no elimina el riesgo, lo traslada al flotador. El electrónico ya cierra el paso, pero se va a cientos de euros. Y el conectado es el más caro de los tres, por encima de los setecientos euros en catálogo, y aun así no mide: su propia ficha dice que estima el consumo, porque lo calcula multiplicando el tiempo que la válvula ha estado abierta. Para detectar fugas una estimación no vale, porque una fuga se detecta comparando el consumo real con el esperado. -->
 
 ---
 

@@ -1,0 +1,6 @@
+{
+  "markdown.marp.themes": [
+    "./4_presentacion/tema.css",
+    "./tema.css"
+  ]
+}

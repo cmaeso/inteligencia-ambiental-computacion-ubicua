@@ -172,3 +172,18 @@ section::after {
 }
 
 section:has(> h1)::after { color: #58819f; }
+
+/* ---------- Fuentes de los datos ---------- */
+
+section .fuente {
+  position: absolute;
+  left: 64px;
+  right: 110px;
+  bottom: 26px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--suave);
+  border-top: 1px solid var(--linea);
+  padding-top: 8px;
+}
