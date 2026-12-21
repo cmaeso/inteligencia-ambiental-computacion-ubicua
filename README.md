@@ -40,7 +40,7 @@ Los usuarios son adultos de entre 60 y 70 años, que se encargan del mantenimien
 
 ### 3.2. Piscina de Madrid
 
-> **[COMPLETAR]** Tipo de piscina y dimensiones, si tiene cubierta y quién se encarga del mantenimiento.
+> Es una piscina de sal, de 3 metros de ancho, 6 metros de largo y de hondo es progresivo de 1,4 metros hasta 2 metros. No se cubre durante el invierno y se encargan de su mantenimiento todos en casa.
 
 El dato relevante que sí se conoce es que el llenado **no se realiza con manguera, sino desde una toma fija con tubería**. La intervención es más compleja que en el caso anterior, pero el punto de corte es el mismo: una electroválvula instalada antes de la entrada de agua.
 
